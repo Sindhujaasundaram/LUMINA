@@ -1,0 +1,36 @@
+
+#define PIR 2
+#define LDR A0
+#define LED 5
+
+int lightValue;
+int threshold = 500;
+
+void setup() {
+  pinMode(PIR, INPUT);
+  pinMode(LED, OUTPUT);
+
+  Serial.begin(9600);
+}
+
+void loop() {
+
+  int motion = digitalRead(PIR);
+  lightValue = analogRead(LDR);
+
+  Serial.print("Light Level: ");
+  Serial.println(lightValue);
+
+  // Turn ON only when the room is dark
+  // and a person is detected
+  if (motion == HIGH && lightValue < threshold) {
+    digitalWrite(LED, HIGH);
+  }
+  else {
+    digitalWrite(LED, LOW);
+  }
+
+  delay(200);
+}
+# LUMINA
+### INTELLIGENT LIGHTING AND ENERGY MANAGEMENT SYSTEM  Description – 350 Words  An Intelligent Lighting and Energy Management System is a smart technology designed to reduce energy consumption, improve lighting efficiency, and provide automatic control of electrical devices. It uses sensors, controllers, and advanced technologies to manage lighting
